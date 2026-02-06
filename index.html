@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>அம்பேத்கர் சிலை கோரிக்கை - விசிக பழனி</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;700;800&family=Hind+Madurai:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * { box-sizing: border-box; }
+
+        :root {
+            --primary-blue: #2980b9;
+            --dark-blue: #0f172a;
+            --bright-white: #ffffff; 
+            --vck-red: #ff4757; 
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-light: #ecf0f1;
+            --sky-blue-glow: rgba(0, 191, 255, 0.15);
+            --sky-blue-solid: #00d2d3; 
+        }
+
+        html, body { width: 100%; overflow-x: hidden; }
+
+        body {
+            font-family: 'Hind Madurai', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            background-image: radial-gradient(circle at 10% 20%, rgba(41, 128, 185, 0.2) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(231, 76, 60, 0.15) 0%, transparent 20%);
+        }
+
+        h1, h2, h3 { font-family: 'Baloo Thambi 2', cursive; margin: 0; }
+        
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: center; align-items: center;
+            padding: 20px 5%; backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.95);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .vck-title {
+            font-family: 'Hind Madurai', sans-serif;
+            font-weight: 800; font-size: 2rem; line-height: 1.2;
+            text-transform: uppercase; letter-spacing: 1px;
+            background: linear-gradient(to bottom, var(--sky-blue-solid) 52%, var(--vck-red) 50%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0.5px white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+        }
+        .district-subtitle {
+            font-size: 1.1rem; color: #bdc3c7; font-weight: bold;
+            letter-spacing: 2px; margin-top: 5px; text-transform: uppercase; display: block;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px; }
+            .vck-title { font-size: 1.5rem; -webkit-text-stroke: 0px; text-shadow: 1px 1px 0px rgba(255,255,255,0.2); }
+            .district-subtitle { font-size: 0.9rem; letter-spacing: 1px; }
+        }
+        @media (max-width: 400px) { .vck-title { font-size: 1.3rem; } }
+
+        /* --- HERO SECTION --- */
+        .hero { display: flex; align-items: center; justify-content: space-between; min-height: 90vh; padding: 0 5%; position: relative; overflow: hidden; }
+        .hero-text { flex: 1; padding-right: 50px; z-index: 2; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; text-shadow: 0 0 20px rgba(41, 128, 185, 0.5); }
+        .highlight { color: #00d2d3; text-shadow: 0 0 10px rgba(0, 210, 211, 0.3); }
+        .hero-text p { font-size: 1.2rem; margin-bottom: 30px; color: #dfe6e9; border-left: 4px solid var(--vck-red); padding-left: 15px; }
+        .hero-img-container { flex: 1; display: flex; justify-content: center; position: relative; }
+        .hero-img { max-width: 100%; height: auto; filter: drop-shadow(0 0 30px rgba(41, 128, 185, 0.4)); animation: float 6s ease-in-out infinite; }
+        .hero-circle { position: absolute; width: 400px; height: 400px; background: linear-gradient(45deg, var(--primary-blue), var(--vck-red)); border-radius: 50%; z-index: -1; opacity: 0.2; filter: blur(40px); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .btn-main { display: inline-block; padding: 15px 40px; background: linear-gradient(90deg, var(--vck-red), #c0392b); color: white; text-decoration: none; border-radius: 5px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s; box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); letter-spacing: 1px; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(231, 76, 60, 0.6); }
+
+        /* --- INFO SECTION --- */
+        .info-section { padding: 80px 5%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--bright-white); }
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; justify-content: center; }
+        .card { background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 30px; border-radius: 15px; transition: transform 0.3s, background 0.3s; position: relative; overflow: hidden; text-align: center; }
+        .card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.15); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--vck-red); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--bright-white); }
+        .card p { line-height: 1.6; color: #dcdcdc; }
+
+        /* --- FORM SECTION --- */
+        .petition-section { padding: 80px 5%; background: linear-gradient(to bottom, #0f172a, #001f3f); display: flex; justify-content: center; align-items: center; flex-direction: column; position: relative; box-shadow: 0 0 100px var(--sky-blue-glow), inset 0 0 50px var(--sky-blue-glow); }
+        .highlight-header h2 { color: #00d2d3; animation: text-pulse 2s infinite alternate; }
+        @keyframes text-pulse { from { text-shadow: 0 0 10px rgba(0, 210, 211, 0.3); } to { text-shadow: 0 0 25px rgba(0, 210, 211, 0.8); } }
+
+        .form-wrapper { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; border: 1px solid rgba(0, 191, 255, 0.2); width: 100%; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .input-group { position: relative; margin-bottom: 25px; }
+        .input-group input { width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; color: white; font-size: 1rem; outline: none; font-family: 'Hind Madurai', sans-serif; }
+        .input-group label { position: absolute; top: -10px; left: 10px; background: var(--dark-blue); padding: 0 5px; font-size: 0.85rem; color: var(--primary-blue); font-weight: bold; }
+
+        /* Signature Pad Styles */
+        canvas { background: white; border-radius: 8px; cursor: crosshair; width: 100%; height: 150px; touch-action: none; border: 3px solid var(--primary-blue); position: relative; z-index: 2; }
+        
+        /* பிளேஸ்ஹோல்டர் சரி செய்யப்பட்டது */
+        .sig-placeholder {
+            position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, -50%); /* சரியாக நடுவில் வர */
+            color: #888888; /* சாம்பல் நிறம் - வெள்ளை பின்னணியில் தெரிய */
+            font-size: 1.1rem; pointer-events: none; z-index: 3; 
+            font-weight: bold; opacity: 0.8; font-style: italic;
+            width: 100%; text-align: center;
+        }
+
+        .clear-sig-btn { background: transparent; color: #bdc3c7; border: 1px solid #bdc3c7; padding: 5px 10px; font-size: 0.8rem; border-radius: 4px; margin-top: 5px; cursor: pointer; }
+        .submit-btn { width: 100%; padding: 15px; background: linear-gradient(45deg, var(--primary-blue), #2980b9); border: none; color: white; font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+
+        .stats-container { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .stat-box { background: rgba(0, 0, 0, 0.3); padding: 10px; border-radius: 10px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .stat-number { font-size: 1.4rem; font-weight: 800; color: #f1c40f; font-family: 'Baloo Thambi 2', cursive; }
+        .stat-label { font-size: 0.8rem; color: #bdc3c7; margin-top: 5px; }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        .modal-content { background-color: white; color: #333; padding: 40px; border-radius: 20px; text-align: center; width: 90%; max-width: 400px; animation: zoomIn 0.4s ease; }
+        .tick-icon { font-size: 60px; color: #27ae60; margin-bottom: 20px; display: block; }
+        .modal h3 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 10px; }
+        .close-modal { margin-top: 20px; padding: 10px 25px; background: #27ae60; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+        footer { text-align: center; padding: 30px; font-size: 0.9rem; color: #7f8c8d; border-top: 1px solid var(--glass-border); }
+        .developer-credit { margin-top: 20px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.3); letter-spacing: 0.5px; }
+
+        /* 1. Footer Adjustment (முக்கியம்) */
+footer {
+    overflow: visible !important; /* பாக்ஸ் மறைவதை தடுக்கும் */
+    position: relative;
+}
+
+/* 2. Wrapper - நடுவில் வைக்க */
+.disclaimer-wrapper {
+    text-align: center;
+    position: relative;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    z-index: 999;
+}
+
+/* 3. Link Style - மங்கலாக (Watermark போல) */
+.watermark-link {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4); /* மங்கலான வெள்ளை */
+    cursor: pointer; /* கை விரல் ஐகான் */
+    transition: color 0.3s;
+    user-select: none;
+    letter-spacing: 0.5px;
+}
+
+.watermark-link:hover {
+    color: rgba(255, 255, 255, 0.9); /* மவுஸ் வைத்தால் பிரகாசமாகும் */
+}
+
+/* 4. Popup Box Style (DARK THEME) */
+.popup-box {
+    display: none; /* முதலில் மறைந்திருக்கும் */
+    
+    position: absolute;
+    bottom: 35px; /* லிங்கிற்கு மேலே 35px தள்ளி */
+    left: 50%;
+    transform: translateX(-50%); /* சென்டர் */
+    
+    width: 280px; 
+    /* பின்னணி: கருநீலம் (Dark Blue) */
+    background-color: #0f1d2e; 
+    /* எழுத்து: வெள்ளை */
+    color: #ffffff;
+    
+    padding: 15px;
+    border-radius: 8px;
+    /* மெல்லிய பார்டர் */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* நிழல் */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    z-index: 10000;
+}
+
+/* Class "show" வரும்போது பாக்ஸ் தெரியும் */
+.popup-box.show {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 5. பாக்ஸுக்கு கீழே சிறிய முக்கோணம் (Arrow) */
+.popup-box::after {
+    content: "";
+    position: absolute;
+    top: 100%; /* பாக்ஸின் கீழே */
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    /* நிறம் பாக்ஸ் நிறத்துடனேயே இருக்க வேண்டும் (#0f1d2e) */
+    border-color: #0f1d2e transparent transparent transparent;
+}
+
+/* 6. தலைப்பு மற்றும் Close பட்டன் */
+.popup-header {
+    display: flex;
+    justify-content: center; /* இதுதான் தலைப்பை சென்டரில் வைக்கும் */
+    align-items: center;
+    position: relative;      /* குளோஸ் பட்டனை ஓரத்தில் தள்ள இது அவசியம் */
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.popup-title {
+    font-weight: bold;
+    color: #ff6b6b; /* தலைப்புக்கு மட்டும் ஒரு மெல்லிய சிவப்பு */
+    font-size: 13px;
+}
+
+/* 2. குளோஸ் பட்டன் - வலது ஓரத்தில் நிற்க */
+.close-btn {
+    position: absolute;      /* தலைப்பு நடுவில் இருந்தாலும், இது ஓரத்தில் இருக்கும் */
+    right: 0;                /* வலது ஓரத்தில் ஒட்டிக்கொள்ளும் */
+    top: 0;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+    line-height: 1;
+}
+
+.close-btn:hover { color: #fff; }
+
+/* 3. பாரகிராப் எழுத்துக்கள் - சமமாக (Justify) வர */
+.popup-content p {
+    margin: 0;
+    color: #e0e0e0;
+    text-align: justify;      /* இது வரிகளை இரண்டு பக்கமும் சமமாக வைக்கும் */
+    text-justify: inter-word; /* சொற்களுக்கு இடையே சரியான இடைவெளி கொடுக்கும் */
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes zoomIn { from {transform: scale(0.5); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        @media (max-width: 768px) { .hero { flex-direction: column-reverse; text-align: center; justify-content: center; padding-top: 40px; } .hero-text { padding-right: 0; margin-top: 30px; } .hero-text h1 { font-size: 2rem; } .hero-text p { border-left: none; border-bottom: 2px solid var(--vck-red); padding-bottom: 10px; padding-left: 0; } .hero-img { max-width: 80%; } .form-wrapper { padding: 25px; width: 100%; } }
+        @media (max-width: 400px) { .stats-container { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <span class="vck-title">விடுதலை சிறுத்தைகள் கட்சி</span>
+            <span class="district-subtitle">பழனி மாவட்டம்</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>பழனியில் <br><span class="highlight">அம்பேத்கர் சிலை</span> வேண்டும்!</h1>
+            <p>சமூக நீதி காவலர், சட்டமேதை அண்ணல் அம்பேத்கர் அவர்களுக்கு பழனி மண்ணில் சிலை அமைக்கக் கோரும் மாபெரும் இணையவழி கையெழுத்து இயக்கம்.</p>
+            <a href="#sign" class="btn-main">ஆதரவு தெரிவிக்கிறேன் | கையெழுத்திடுக ✍️</a>
+        </div>
+        <div class="hero-img-container">
+            <div class="hero-circle"></div>
+            <img src="./ampethkar.png" alt="Dr. Ambedkar" class="hero-img" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Dr._B.R._Ambedkar_Action.jpg/600px-Dr._B.R._Ambedkar_Action.jpg'">
+        </div>
+    </header>
+
+    <section class="info-section">
+        <div class="section-header">
+            <h2>ஏன் இந்த கோரிக்கை?</h2>
+            <p style="color: #95a5a6;">நமது நோக்கம் மற்றும் தேவை</p>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <h3>வரலாற்றுத் தேவை</h3>
+                <p>வரலாற்றுச் சிறப்புமிக்க பழனி நகரில் அனைத்து சமூக மக்களின் உரிமைக் குரலாய் ஒலித்த புரட்சியாளர் அம்பேத்கர் அவர்களுக்கு உரிய அங்கீகாரம் வழங்கப்பட வேண்டும்.</p>
+            </div>
+            <div class="card">
+                <h3>ஒன்றிணைவோம்</h3>
+                <p>விடுதலை சிறுத்தைகள் கட்சி (பழனி மாவட்டம்) முன்னெடுக்கும் இந்த முயற்சியில், சாதி, மத, கட்சி பேதமின்றி அனைத்து தரப்பு மக்களும் ஒன்றிணைந்து ஆதரவு அளிக்க வேண்டுகிறோம்.</p>
+            </div>
+            <div class="card">
+                <h3>உங்கள் குரல்</h3>
+                <p>இது வெறும் கையெழுத்து அல்ல. இது ஒரு சரித்திரப் பதிவு. உங்கள் ஒவ்வொருவரின் ஆதரவும் அரசுக்கு நமது கோரிக்கையை எடுத்துரைக்கும் ஆயுதம்.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sign" class="petition-section">
+        <div class="section-header highlight-header">
+            <h2 style="color: #00d2d3;">கையெழுத்து இயக்கம்</h2>
+            <p style="color: #bdc3c7;">உங்கள் ஆதரவை இங்கே பதிவு செய்யுங்கள்</p>
+        </div>
+
+        <div class="form-wrapper">
+            <form id="petitionForm" onsubmit="submitForm(event)">
+                
+                <div class="input-group">
+                    <label>உங்கள் பெயர் (Name) *</label>
+                    <input type="text" id="name" placeholder="பெயர்" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>ஊர் / பகுதி (Location) *</label>
+                    <input type="text" id="place" placeholder="ஊர்" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>அலைபேசி எண் (Phone - Optional)</label>
+                    <input type="tel" id="phone" placeholder="விருப்பப்பட்டால் மட்டும்">
+                </div>
+
+                <div class="signature-pad-container">
+                    <span class="signature-label" style="color:white; margin-bottom:5px; display:block;">உங்கள் கையெழுத்து (Sign Here) *</span>
+                    <div style="position: relative;">
+                        <div id="sig-placeholder" class="sig-placeholder">இங்கே கையெழுத்திடவும் ✍️</div>
+                        <canvas id="sig-canvas"></canvas>
+                    </div>
+                    <button type="button" class="clear-sig-btn" onclick="clearSignature()">தவறாக உள்ளது, அழிக்க (Clear)</button>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">ஆதரவு தெரிவிக்கிறேன் (SUBMIT)</button>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <span class="stat-icon">👁️</span>
+                        <span id="visitor-count" class="stat-number">...</span>
+                        <span class="stat-label">பார்வையாளர்கள்</span>
+                    </div>
+                    <div class="stat-box" style="border-color: var(--vck-red);">
+                        <span class="stat-icon">✍️</span>
+                        <span id="signature-count" class="stat-number">...</span>
+                        <span class="stat-label">மொத்த கையெழுத்து</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="tick-icon">✓</span>
+            <h3>நன்றி!</h3>
+            <p id="modal-msg-text">உங்கள் ஆதரவு வெற்றிகரமாக பதிவு செய்யப்பட்டது.</p>
+            <p style="font-size: 0.9rem; margin-top:10px;">ஜெய் பீம்!</p>
+            <button class="close-modal" onclick="closeModal()">மூடுக</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 விசிக - பழனி மாவட்டம்.</p>
+        <div class="developer-credit">This Site Developed by P.Sentrayakumar.MCA.,</div>
+    </footer>
+
+    <div class="disclaimer-wrapper">
+    
+    <span onclick="toggleDisclaimer()" class="watermark-link">
+        Disclaimer / Site Policy
+    </span>
+
+    <div id="disclaimerPopup" class="popup-box">
+        <div class="popup-header">
+            <span class="popup-title">Disclaimer</span>
+            <span class="close-btn" onclick="toggleDisclaimer()">&times;</span>
+        </div>
+        <div class="popup-content">
+            <p>
+                This website is developed by <b>P.Sentrayakumar.MCA</b> as a technical service provider. 
+                The content, views, and opinions expressed in this site belong solely to the VCK  Palani District Political Party
+                and do not reflect the views or political stance of the developer.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+    <script>
+        // *** முக்கியம்: உங்கள் புதிய Apps Script URL-ஐ (Step 1-ல் எடுத்தது) இங்கே போடவும் ***
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzXbE6Hs476Rc_Yp32RDzEad1_0wuGFhFSGdyckdSC-EUORGTADFo9Czj3vlGFUbsHCqQ/exec';
+
+        const canvas = document.getElementById('sig-canvas');
+        const ctx = canvas.getContext('2d');
+        const placeholder = document.getElementById('sig-placeholder');
+        let isDrawing = false;
+        let hasSigned = false;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            if (!hasSigned) { placeholder.style.display = 'none'; hasSigned = true; }
+            const pos = getPos(e);
+            ctx.beginPath(); ctx.moveTo(pos.x, pos.y); 
+            if(e.type !== 'mousedown') e.preventDefault(); 
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.strokeStyle = "black"; ctx.lineWidth = 2; ctx.stroke(); 
+            if(e.type !== 'mousemove') e.preventDefault();
+        }
+
+        function endDraw() { isDrawing = false; ctx.beginPath(); }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('mouseout', endDraw);
+        canvas.addEventListener('touchstart', startDraw, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', endDraw);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            placeholder.style.display = 'block'; hasSigned = false;
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            if (!hasSigned) { alert("தயவுசெய்து கையெழுத்திடவும் (Please Sign)"); return; }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const name = document.getElementById('name').value;
+            const place = document.getElementById('place').value;
+            const phone = document.getElementById('phone').value; 
+            const signature = canvas.toDataURL("image/png");
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "பதிவேற்றப்படுகிறது... (Uploading...)";
+
+            const data = { name: name, place: place, phone: phone, signature: signature };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                mode: 'no-cors'
+            })
+            .then(() => {
+                const modal = document.getElementById('successModal');
+                document.getElementById('modal-msg-text').innerText = name + " அவர்களே, உங்கள் ஆதரவு வெற்றிகரமாக பதிவு செய்யப்பட்டது.";
+                modal.style.display = "flex";
+                
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ஆதரவு தெரிவிக்கிறேன் (SUBMIT)";
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert("ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்.");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ஆதரவு தெரிவிக்கிறேன் (SUBMIT)";
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = "none";
+            document.getElementById('petitionForm').reset(); 
+            clearSignature(); 
+            // Update stats immediately after close if desired, or just wait for next reload
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('successModal')) { closeModal(); }
+        }
+
+        // --- COUNTERS FIX ---
+        window.onload = function() {
+            // உங்கள் ஸ்கிரிப்ட் URL சரியாக இருந்தால் இது வேலை செய்யும்
+            if(scriptURL.includes('YOUR_NEW_DEPLOYED')) return;
+            
+            fetch(scriptURL) 
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('signature-count').innerText = data.signatures;
+                document.getElementById('visitor-count').innerText = data.visitors;
+            })
+            .catch(error => console.error('Error fetching stats:', error));
+            
+            resizeCanvas(); 
+        };
+
+      
+    function toggleDisclaimer() {
+        var popup = document.getElementById("disclaimerPopup");
+        popup.classList.toggle("show");
+    }
+
+    // திரையில் வேறு எங்கு தொட்டாலும் Popup மூடுவதற்கு (Mobile Friendly)
+    window.onclick = function(event) {
+        if (!event.target.matches('.watermark-link') && !event.target.closest('.popup-box')) {
+            var popup = document.getElementById("disclaimerPopup");
+            if (popup.classList.contains('show')) {
+                popup.classList.remove('show');
+            }
+        }
+    }
+
+
+    </script>
+</body>
+</html>
